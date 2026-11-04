@@ -26,6 +26,21 @@
     "principal": true
   },
   {
+    "title": "Licita",
+    "description": "Licita connects in real time with Colombia Compra Eficiente's official records to help you discover open tenders, estimate award prices, and track closing deadlines.",
+    "image": "https://res.cloudinary.com/danxyyswm/image/upload/v1793832856/Screenshot_2026-11-04_at_5.53.59_PM_clbqpe.png",
+    "link": "https://licita.santago.co",
+    "tools": [
+      "Typescript",
+      "Nextjs",
+      "Tailwind",
+      "Dokploy",
+      "Postgresql",
+      "AI"
+    ],
+    "principal": true
+  },
+  {
     "title": "Pollas Free",
     "description": "Easily organize betting pools among friends. Create your free football prediction pool and find out who knows the most about football.",
     "image": "https://res.cloudinary.com/danxyyswm/image/upload/v1790108839/Screenshot_2026-09-22_at_3.25.57_PM_bb4asw.png",
