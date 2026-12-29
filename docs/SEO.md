@@ -24,7 +24,6 @@ Documentación completa para optimización SEO de tu portafolio multiidioma.
 
 - [x] **Title único y descriptivo** - Gestión dinámica con @unhead/vue
 - [x] **Meta description optimizada** (150-160 caracteres)
-- [x] **Meta keywords** (opcional, pero implementado)
 - [x] **Canonical URLs** - Previene contenido duplicado
 - [x] **H1 único por página** - Revisar en cada componente
 - [x] **Jerarquía correcta de headings** (H1 → H2 → H3)
@@ -37,13 +36,13 @@ Documentación completa para optimización SEO de tu portafolio multiidioma.
 - [x] **Hreflang tags** - Para español e inglés
 - [x] **x-default hreflang** - Apunta al idioma predeterminado (es)
 - [x] **Contenido traducido correctamente** - Usando vue-i18n
-- [x] **URLs separadas por idioma** - `/` (es) y `/en`
+- [x] **URLs separadas por idioma** - `/` (es) y `/en/`, ambas prerenderizadas
 
 ### 🔗 Open Graph & Social Media
 
 - [x] **og:title** - Título optimizado para redes sociales
 - [x] **og:description** - Descripción atractiva
-- [x] **og:image** - Imagen 1200x630px (PENDIENTE: crear imagen)
+- [x] **og:image** - Imagen 1200x630px por idioma (`og-image.png`, `og-image-en.png`)
 - [x] **og:url** - URL canónica
 - [x] **og:type** - Tipo de contenido (website)
 - [x] **og:locale** - Idioma y alternativas
@@ -62,12 +61,11 @@ Documentación completa para optimización SEO de tu portafolio multiidioma.
 - [x] **robots.txt** - Configurado y optimizado
 - [x] **sitemap.xml** - Con soporte multiidioma
 - [x] **site.webmanifest** - PWA manifest para móviles
-- [x] **Favicon completo** - PENDIENTE: crear favicons
+- [x] **Favicon completo** - SVG, PNG 96px, Apple Touch e íconos del manifest
 
 ### ⚡ Performance
 
-- [x] **Code splitting** - Componentes lazy-loaded
-- [x] **Manual chunks** - Separación de vendor y app code
+- [x] **HTML prerenderizado** - `scripts/prerender.js` escribe `/` y `/en/` en el build
 - [x] **Asset optimization** - Imágenes y fuentes
 - [x] **Preconnect/DNS-prefetch** - Recursos externos
 - [x] **Font display: swap** - Evitar FOIT
@@ -94,14 +92,14 @@ npm install @unhead/vue
 
 ### 2. Configuración en main.js
 
-Ya está configurado en `src/main.js`:
+La app se crea en `src/createPortfolioApp.js`, compartido por dos entradas:
 
-```javascript
-import { createHead } from '@unhead/vue';
+- `src/main.js`: navegador (hidrata el HTML prerenderizado).
+- `src/entry-server.js`: build (genera el HTML de cada idioma).
 
-const head = createHead();
-app.use(head);
-```
+`scripts/prerender.js` es un plugin de Vite. Si falta el título, el canonical, el
+JSON-LD o algún archivo enlazado, el build falla. Por eso los componentes no
+deben usar `window` ni `document` fuera de `onMounted`.
 
 ### 3. Uso en App.vue
 
@@ -112,9 +110,8 @@ import { useSEO, createWebSiteStructuredData } from '@/composables/useSEO.ts';
 
 useSEO(
   {
-    title: 'Inicio',
+    title: 'Darwin Gómez | Tu título completo',
     description: 'Tu descripción aquí',
-    keywords: 'tus, keywords, aquí',
     url: '/',
   },
   createWebSiteStructuredData('es')
@@ -359,7 +356,7 @@ El composable `useSEO` ya maneja hreflang automáticamente:
 ```javascript
 // Se generan automáticamente estos links:
 <link rel="alternate" hreflang="es" href="https://www.darwintnt.co/" />
-<link rel="alternate" hreflang="en" href="https://www.darwintnt.co/en" />
+<link rel="alternate" hreflang="en" href="https://www.darwintnt.co/en/" />
 <link rel="alternate" hreflang="x-default" href="https://www.darwintnt.co/" />
 ```
 
@@ -367,7 +364,7 @@ El composable `useSEO` ya maneja hreflang automáticamente:
 
 ```
 Español (default): https://www.darwintnt.co/
-Inglés:           https://www.darwintnt.co/en
+Inglés:            https://www.darwintnt.co/en/
 ```
 
 ### Cambio de Idioma
@@ -376,10 +373,16 @@ Ya implementado en `useLanguage.ts` composable:
 
 ```javascript
 // El cambio de idioma actualiza:
-// 1. document.documentElement.lang
+// 1. La URL ("/" o "/en/"), sin recargar la página
 // 2. localStorage (preferencia del usuario)
-// 3. Metadatos SEO automáticamente
+// 3. Metadatos SEO y atributo lang automáticamente
 ```
+
+La URL decide el idioma; el del navegador no se usa, porque Googlebot navega en
+inglés y cada URL debe mostrar siempre el mismo contenido. Solo quien eligió
+inglés con el selector es llevado de `/` a `/en/`.
+
+Al cambiar el contenido, actualiza `lastModified` en `src/config/site.json`.
 
 ### Sitemap Multiidioma
 
@@ -389,7 +392,7 @@ El `sitemap.xml` ya incluye ambos idiomas con hreflang:
 <url>
   <loc>https://www.darwintnt.co/</loc>
   <xhtml:link rel="alternate" hreflang="es" href="https://www.darwintnt.co/" />
-  <xhtml:link rel="alternate" hreflang="en" href="https://www.darwintnt.co/en" />
+  <xhtml:link rel="alternate" hreflang="en" href="https://www.darwintnt.co/en/" />
 </url>
 ```
 
@@ -418,7 +421,7 @@ El `sitemap.xml` ya incluye ambos idiomas con hreflang:
 
 ### 3. Contenido duplicado por idiomas
 
-**Problema**: Google ve `/` y `/en` como duplicados.
+**Problema**: Google ve `/` y `/en/` como duplicados.
 
 **Solución**:
 

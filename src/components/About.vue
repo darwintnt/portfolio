@@ -69,8 +69,8 @@
               >
                 <div class="aspect-square flex items-center justify-center">
                   <img
-                    src="@/assets/hero2.webp"
-                    :alt="t('about.greeting')"
+                    src="/images/darwin-gomez.webp"
+                    :alt="t('about.photoAlt')"
                     class="w-full h-full object-cover object-top"
                     width="600"
                     height="600"

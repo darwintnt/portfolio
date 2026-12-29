@@ -4,8 +4,8 @@
   "description": "Portafolio profesional de Darwin Gómez - Software Engineer",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1a202c",
-  "theme_color": "#1a202c",
+  "background_color": "#f4f4f4",
+  "theme_color": "#f4f4f4",
   "orientation": "portrait-primary",
   "icons": [
     {

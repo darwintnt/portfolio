@@ -2,6 +2,7 @@ import { useHead } from '@unhead/vue';
 import { computed, isRef } from 'vue';
 import type { Ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import site from '@/config/site.json';
 
 /**
  * Composable para gestionar metadatos SEO dinámicos
@@ -9,28 +10,30 @@ import { useI18n } from 'vue-i18n';
  */
 
 export interface SEOMetadata {
+  /** Título completo de la página, tal como aparece en los resultados */
   title: string;
   description: string;
-  keywords?: string;
   image?: string;
   url?: string;
   type?: string;
   author?: string;
-  publishedTime?: string;
-  modifiedTime?: string;
-  section?: string;
-  tags?: string[];
 }
 
 export interface StructuredData {
   '@context': string;
-  '@type': string;
+  '@type'?: string;
   [key: string]: any;
 }
 
-const SITE_URL = 'https://www.darwintnt.co';
-const SITE_NAME = 'Darwin Gómez | Software Engineer';
-const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
+const SITE_URL = site.url;
+const SITE_NAME = 'Darwin Gómez';
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const DEFAULT_IMAGES: Record<string, string> = {
+  es: `${SITE_URL}/og-image.png`,
+  en: `${SITE_URL}/og-image-en.png`,
+};
+
 export function useSEO(
   metadata?: SEOMetadata | Ref<SEOMetadata>,
   structuredData?: StructuredData | Ref<StructuredData>
@@ -58,11 +61,7 @@ export function useSEO(
   }));
 
   // Construir título completo
-  const fullTitle = computed(() => {
-    const meta = getMeta();
-    if (!meta?.title) return SITE_NAME;
-    return `${meta.title} | Darwin Gómez`;
-  });
+  const fullTitle = computed(() => getMeta()?.title || SITE_NAME);
 
   // Configurar metadatos
   if (metadata) {
@@ -78,9 +77,10 @@ export function useSEO(
           name: 'description',
           content: () => getMeta()?.description ?? '',
         },
+        // Permite miniaturas grandes y fragmentos completos en resultados
         {
-          name: 'keywords',
-          content: () => getMeta()?.keywords ?? '',
+          name: 'robots',
+          content: 'index, follow, max-image-preview:large, max-snippet:-1',
         },
         {
           name: 'author',
@@ -106,7 +106,7 @@ export function useSEO(
         },
         {
           property: 'og:image',
-          content: () => getMeta()?.image || DEFAULT_IMAGE,
+          content: () => getMeta()?.image || DEFAULT_IMAGES[locale.value],
         },
         {
           property: 'og:image:width',
@@ -149,25 +149,11 @@ export function useSEO(
         },
         {
           name: 'twitter:image',
-          content: () => getMeta()?.image || DEFAULT_IMAGE,
+          content: () => getMeta()?.image || DEFAULT_IMAGES[locale.value],
         },
         {
           name: 'twitter:image:alt',
           content: () => fullTitle.value,
-        },
-
-        // Metadatos adicionales de artículo (si aplica)
-        {
-          property: 'article:published_time',
-          content: () => getMeta()?.publishedTime ?? '',
-        },
-        {
-          property: 'article:modified_time',
-          content: () => getMeta()?.modifiedTime ?? '',
-        },
-        {
-          property: 'article:section',
-          content: () => getMeta()?.section ?? '',
         },
       ],
       link: [
@@ -197,7 +183,7 @@ export function useSEO(
       script: [
         {
           type: 'application/ld+json',
-          children: () => {
+          innerHTML: () => {
             const sd = getSD();
             return sd ? JSON.stringify(sd) : '';
           },
@@ -220,13 +206,15 @@ export function createWebSiteStructuredData(locale: string): StructuredData {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': WEBSITE_ID,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
+    publisher: { '@id': PERSON_ID },
     description:
       locale === 'es'
         ? 'Portafolio de Darwin Gómez, Full Stack Software Engineer especializado en desarrollo web y backend'
         : 'Portfolio of Darwin Gómez, Full Stack Software Engineer specialized in web development and backend',
-    inLanguage: locale === 'es' ? 'es-CO' : 'en-US',
+    inLanguage: ['es', 'en'],
   };
 }
 
@@ -237,10 +225,21 @@ export function createPersonStructuredData(locale: string): StructuredData {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': PERSON_ID,
     name: 'Darwin Gómez',
-    url: SITE_URL,
-    image: `${SITE_URL}/profile-picture.jpg`,
-    jobTitle: 'Software Engineer',
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}/images/darwin-gomez.webp`,
+    jobTitle: locale === 'es' ? 'Ingeniero de Software' : 'Software Engineer',
+    worksFor: {
+      '@type': 'Organization',
+      name: 'Santago SAS',
+      url: 'https://santago.co',
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Bogotá',
+      addressCountry: 'CO',
+    },
     description:
       locale === 'es'
         ? 'Ingeniero de software FullStack especializado en Backend con más de 8 años de experiencia'
@@ -294,13 +293,17 @@ export function createBreadcrumbStructuredData(
 export function createProfilePageStructuredData(
   locale: string
 ): StructuredData {
-  const person = createPersonStructuredData(locale);
+  const url = locale === 'es' ? `${SITE_URL}/` : `${SITE_URL}/${locale}/`;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
+    '@id': `${url}#profilepage`,
+    url,
+    inLanguage: locale,
+    isPartOf: { '@id': WEBSITE_ID },
     dateCreated: '2024-01-01T00:00:00+00:00',
-    dateModified: new Date().toISOString(),
-    mainEntity: person,
+    dateModified: site.lastModified,
+    mainEntity: { '@id': PERSON_ID },
   };
 }

@@ -27,7 +27,7 @@
 - **Styling**: Tailwind CSS 4
 - **i18n**: Vue I18n 9
 - **SEO**: @unhead/vue
-- **Imágenes**: v-lazy-image
+- **Imágenes**: carga diferida nativa y Cloudinary
 
 ---
 
@@ -125,7 +125,8 @@ Este proyecto implementa las mejores prácticas de SEO técnico:
 
 ### Características SEO
 
-- ✅ **Metadatos dinámicos** por idioma
+- ✅ **HTML prerenderizado** en el build para `/` y `/en/`
+- ✅ **Metadatos** por idioma
 - ✅ **Open Graph** y Twitter Cards
 - ✅ **Datos estructurados** (Schema.org JSON-LD)
 - ✅ **hreflang tags** para multiidioma
@@ -135,9 +136,7 @@ Este proyecto implementa las mejores prácticas de SEO técnico:
 
 ### Performance
 
-- ✅ **Code splitting** automático
-- ✅ **Lazy loading** de componentes
-- ✅ **Manual chunks** para mejor caching
+- ✅ **Lazy loading** de imágenes
 - ✅ **Optimización de assets**
 - ✅ **Preconnect** para recursos externos
 - ✅ **Font display: swap**
@@ -163,14 +162,14 @@ Este proyecto implementa las mejores prácticas de SEO técnico:
 
 ### Cambiar idioma
 
-El sitio detecta automáticamente el idioma del navegador y guarda la preferencia del usuario en localStorage.
+La URL decide el idioma: `/` es español y `/en/` es inglés. El selector cambia la URL y guarda la preferencia en localStorage.
 
 ```javascript
 // Programáticamente
-import { useI18n } from 'vue-i18n';
+import { useLanguage } from '@/composables/useLanguage';
 
-const { locale } = useI18n();
-locale.value = 'en'; // Cambiar a inglés
+const { changeLocale } = useLanguage();
+changeLocale('en'); // Cambiar a inglés
 ```
 
 **Documentación completa**: [`docs/I18N.md`](./docs/I18N.md)
@@ -196,18 +195,14 @@ theme: {
 
 ### Metadatos SEO
 
-Edita `src/composables/useSEO.ts`:
-
-```typescript
-const SITE_URL = 'https://www.tu-dominio.com';
-const SITE_NAME = 'Tu Nombre | Título';
-const TWITTER_HANDLE = '@tu_handle';
-```
+- **Dominio y fecha de última modificación**: `src/config/site.json`
+- **Título y descripción**: `src/App.vue`
+- **Datos estructurados**: `src/composables/useSEO.ts`
 
 ### Contenido
 
 - **Textos**: Edita `src/i18n/locales/es.json` y `en.json`
-- **Proyectos**: Edita `src/assets/data/portfolio.json`
+- **Proyectos**: Edita `src/assets/data/portfolio.json` (`description` en inglés, `description_es` en español)
 - **Imágenes**: Coloca en `public/images/`
 
 ---
@@ -255,8 +250,8 @@ npm run build
 
 Antes de lanzar tu portafolio, completa:
 
-- [ ] Crear imagen OG (1200x630px) en `/public/og-image.jpg`
-- [ ] Generar favicons completos
+- [x] Crear imagen OG (1200x630px) en `/public/og-image.png`
+- [x] Generar favicons completos
 - [ ] Optimizar todas las imágenes (WebP, comprimidas)
 - [ ] Actualizar información personal en `useSEO.ts`
 - [ ] Ejecutar Lighthouse audit (score > 90)

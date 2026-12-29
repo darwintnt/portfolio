@@ -8,8 +8,11 @@
     ]"
   >
     <nav class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
-      <a href="/" class="font-accent text-3xl text-accent leading-none">
-        DG 
+      <a
+        :href="localePath(locale as Locale)"
+        class="font-accent text-3xl text-accent leading-none"
+      >
+        DG
       </a>
 
       <!-- Desktop Navigation -->
@@ -212,6 +215,8 @@
 import { ref, onMounted, onUnmounted, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import LanguageSwitcher from './LanguageSwitcher.vue';
+import { localePath } from '../i18n';
+import type { Locale } from '../i18n';
 
 interface NavLink {
   name: string;
@@ -220,13 +225,14 @@ interface NavLink {
 
 const SECTION_IDS = ['about', 'technologies', 'portfolio', 'contact'] as const;
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const isScrolled = ref<boolean>(false);
 const isMobileMenuOpen = ref<boolean>(false);
 const activeSection = ref<string | null>(null);
 
 // Theme toggle: source of truth = 'light' class on <html> (set by pre-paint script)
-const isLight = ref<boolean>(document.documentElement.classList.contains('light'));
+// Starts as light (the default) to match the prerendered HTML; onMounted reads the real value
+const isLight = ref<boolean>(true);
 
 const applyTheme = (light: boolean): void => {
   document.documentElement.classList.toggle('light', light);

@@ -2,7 +2,8 @@
   {
     "title": "Veeduría al Congreso",
     "description": "Track the bills, votes, and attendance of Colombia's members of Congress, using official sources.",
-    "image": "/images/veeduria-congreso.png",
+    "description_es": "Consulta los proyectos de ley, las votaciones y la asistencia de los congresistas de Colombia, con fuentes oficiales.",
+    "image": "/images/veeduria-congreso.webp",
     "link": "https://veeduria-congreso.santago.co",
     "tools": ["Astro", "React", "Tailwind"],
     "principal": true
@@ -10,6 +11,7 @@
   {
     "title": "Santago SAS",
     "description": "Custom software development agency",
+    "description_es": "Desarrollo de software a la medida",
     "image": "https://res.cloudinary.com/danxyyswm/image/upload/v1790204067/Screenshot_2026-09-23_at_5.54.02_PM_pmctjp.png",
     "link": "https://santago.co",
     "tools": ["Typescript", "Angular", "Tailwind", "Vercel"],
@@ -18,6 +20,7 @@
   {
     "title": "Ecommerce Custom",
     "description": "My own online store as an alternative to Shopify or other e-commerce SaaS platforms—focused on simplicity, avoiding buyer overwhelm or feature overload, and offering a clean, straightforward interface for the shopping experience.",
+    "description_es": "Mi propia tienda en línea como alternativa a Shopify y otras plataformas SaaS de comercio electrónico: simple, sin abrumar al comprador ni sobrecargarlo de funciones, con una interfaz limpia y directa para la experiencia de compra.",
     "image": "https://res.cloudinary.com/danxyyswm/image/upload/v1790108839/Screenshot_2026-09-22_at_3.26.50_PM_ewxcah.png",
     "link": "https://ecommerce-piloto.darwintnt.co",
     "tools": [
@@ -36,6 +39,7 @@
   {
     "title": "Licita",
     "description": "Licita connects in real time with Colombia Compra Eficiente's official records to help you discover open tenders, estimate award prices, and track closing deadlines.",
+    "description_es": "Licita se conecta en tiempo real con los registros oficiales de Colombia Compra Eficiente para ayudarte a descubrir licitaciones abiertas, estimar precios de adjudicación y seguir las fechas de cierre.",
     "image": "https://res.cloudinary.com/danxyyswm/image/upload/v1794351431/Screenshot_2026-11-10_at_5.56.59_PM_uxigvs.png",
     "link": "https://licita.santago.co",
     "tools": [
@@ -51,6 +55,7 @@
   {
     "title": "Pollas Free",
     "description": "Easily organize betting pools among friends. Create your free football prediction pool and find out who knows the most about football.",
+    "description_es": "Organiza fácilmente pollas entre amigos. Crea gratis tu polla futbolera y descubre quién sabe más de fútbol.",
     "image": "https://res.cloudinary.com/danxyyswm/image/upload/v1790108839/Screenshot_2026-09-22_at_3.25.57_PM_bb4asw.png",
     "link": "https://pollas-free.nexacreative.com.co",
     "tools": [
@@ -69,6 +74,7 @@
   {
     "title": "English Tutor",
     "description": "A PWA that acts as your personal AI English conversation tutor. Speak freely, get corrections in Spanish, improve your spoken English.",
+    "description_es": "Una PWA que funciona como tu tutor personal de conversación en inglés con IA. Habla con libertad, recibe correcciones en español y mejora tu inglés hablado.",
     "image": "https://res.cloudinary.com/danxyyswm/image/upload/f_auto,q_auto/english-tutor_oqwgip",
     "github_link": "https://github.com/darwintnt/english-tutor",
     "link": "https://tutor.darwintnt.co",
@@ -88,6 +94,7 @@
   {
     "title": "Servibien.co",
     "description": "Personal, special and professional accompaniment to improve your quality of life. Personalized and confidential procedures.",
+    "description_es": "Acompañamiento personal, especial y profesional para mejorar tu calidad de vida. Trámites personalizados y confidenciales.",
     "image": "https://licify-images.s3.amazonaws.com/servibien.webp",
     "github_link": "https://github.com/darwintnt/svelte_servibien",
     "link": "https://svelte-servibien.vercel.app",
@@ -97,6 +104,7 @@
   {
     "title": "WeSmart App (Private)",
     "description": "Web application focused on the design and development of flexible packaging for food products.",
+    "description_es": "Aplicación web enfocada en el diseño y desarrollo de empaques flexibles para productos alimenticios.",
     "image": "https://licify-images.s3.amazonaws.com/wesmart.webp",
     "github_link": false,
     "link": "https://test.wesmart.com.co/",
@@ -106,6 +114,7 @@
   {
     "title": "AdmDent App (Private)",
     "description": "Web application for dental office management.",
+    "description_es": "Aplicación web para la gestión de consultorios odontológicos.",
     "image": "https://licify-images.s3.amazonaws.com/admdent.webp",
     "github_link": false,
     "link": "https://admdent.wesmart.com.co/",
@@ -115,6 +124,7 @@
   {
     "title": "BataBit (Platzi Project)",
     "description": "Design and layout of a page to obtain real time information about the most important exchange offices and currencies in the world.",
+    "description_es": "Diseño y maquetación de una página con información en tiempo real de las principales casas de cambio y monedas del mundo.",
     "image": "https://licify-images.s3.amazonaws.com/batabit.webp",
     "github_link": "https://github.com/darwintnt/batabit-platzi",
     "link": "https://darwintnt.github.io/batabit-platzi/",
@@ -124,6 +134,7 @@
   {
     "title": "Social Media Dashboard",
     "description": "Frontend Mentor - Social media dashboard.",
+    "description_es": "Frontend Mentor: panel de redes sociales.",
     "image": "https://github.com/darwintnt/social_media_dashboard/blob/master/assets/design/desktop-preview.jpg?raw=true",
     "github_link": "https://github.com/darwintnt/social_media_dashboard",
     "link": "https://awesome-northcutt-b977c9.netlify.app/",
@@ -133,6 +144,7 @@
   {
     "title": "404 Not found",
     "description": "Solution for a challenge from Devchallenges.io.",
+    "description_es": "Solución a un reto de Devchallenges.io.",
     "image": "https://github.com/darwintnt/404NotFound/blob/master/assets/image_preview.png?raw=true",
     "github_link": "https://github.com/darwintnt/404NotFound",
     "link": "https://vigorous-shannon-2ec0fd.netlify.app/",

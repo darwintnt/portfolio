@@ -213,7 +213,7 @@ Usa este checklist para verificar que todo el SEO esté correctamente implementa
 
 - [ ] **Solicitar indexación de URLs principales**
   - / (español)
-  - /en (inglés)
+  - /en/ (inglés)
 
 ### Bing Webmaster Tools
 

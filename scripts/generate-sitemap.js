@@ -1,64 +1,47 @@
 /**
- * Generates public/sitemap.xml.
+ * Generates public/sitemap.xml with one entry per language and its hreflang
+ * alternates. Both URLs are real prerendered pages (see scripts/prerender.js).
  *
- * This site is a single-page SPA with client-side i18n (no vue-router, no real
- * per-language URLs), so the sitemap advertises only the canonical homepage.
- * Google ignores changefreq/priority, and hreflang alternates would point to
- * URLs that do not exist (e.g. /en/ returns 404).
+ * `lastModified` lives in src/config/site.json. Update it manually ONLY when the
+ * page content meaningfully changes: Google trusts lastmod only while it is
+ * accurate, so auto-dating it on every build would make it useless.
  *
  * Run with: node scripts/generate-sitemap.js (wired as a prebuild hook)
  */
 
 import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const site = JSON.parse(
+  fs.readFileSync(new URL('../src/config/site.json', import.meta.url), 'utf8')
+);
+const output = new URL('../public/sitemap.xml', import.meta.url);
 
-// Configuration
-const SITE_URL = 'https://www.darwintnt.co';
+const pages = { es: `${site.url}/`, en: `${site.url}/en/` };
 
-// Update manually ONLY when the homepage content meaningfully changes.
-// Google uses lastmod only when it is consistently and verifiably accurate;
-// auto-dating it on every build trains crawlers to distrust it.
-const SITE_LASTMOD = '2026-09-23';
+const alternates = [...Object.entries(pages), ['x-default', pages.es]]
+  .map(
+    ([lang, url]) =>
+      `    <xhtml:link rel="alternate" hreflang="${lang}" href="${url}"/>`
+  )
+  .join('\n');
 
-/**
- * Builds the sitemap.xml content.
- */
-function generateSitemap() {
-    return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE_URL}/</loc>
-    <lastmod>${SITE_LASTMOD}</lastmod>
-  </url>
+const urls = Object.values(pages)
+  .map(
+    (url) => `  <url>
+    <loc>${url}</loc>
+${alternates}
+    <lastmod>${site.lastModified}</lastmod>
+  </url>`
+  )
+  .join('\n');
+
+fs.writeFileSync(
+  output,
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls}
 </urlset>
-`;
-}
+`
+);
 
-/**
- * Saves the sitemap to public/sitemap.xml.
- */
-function saveSitemap() {
-    try {
-        const sitemapContent = generateSitemap();
-        const publicDir = path.resolve(__dirname, '../public');
-        const sitemapPath = path.join(publicDir, 'sitemap.xml');
-
-        // Create the public directory if it does not exist
-        if (!fs.existsSync(publicDir)) {
-            fs.mkdirSync(publicDir, { recursive: true });
-        }
-
-        fs.writeFileSync(sitemapPath, sitemapContent, 'utf8');
-
-        console.log('✅ Sitemap generated at:', sitemapPath);
-    } catch (error) {
-        console.error('❌ Failed to generate sitemap:', error);
-        process.exit(1);
-    }
-}
-
-saveSitemap();
+console.log('✅ Sitemap generated at public/sitemap.xml');

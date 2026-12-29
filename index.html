@@ -6,6 +6,19 @@
     <!-- Viewport para responsive design -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Quien eligió inglés antes vuelve a /en/. Solo aplica a una elección explícita
+         guardada; nunca al idioma del navegador, para no redirigir a los buscadores. -->
+    <script>
+      try {
+        if (
+          location.pathname === '/' &&
+          localStorage.getItem('portfolio-locale') === 'en'
+        ) {
+          location.replace('/en/' + location.search + location.hash);
+        }
+      } catch (e) {}
+    </script>
+
     <!-- Theme color para PWA y navegadores móviles -->
     <meta name="theme-color" content="#F4F4F4" />
 
@@ -30,20 +43,16 @@
 
     <!-- Las fuentes (Quicksand + Share Tech Mono) se auto-alojan vía Fontsource (npm), importadas en src/main.js -->
 
-    <!-- Favicon (añade tus propios favicons) -->
+    <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Manifest para PWA -->
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- 
-      Los metadatos SEO (title, description, OG, Twitter, etc.) 
-      se gestionan dinámicamente con @unhead/vue en App.vue
-      Esto permite metadatos específicos por idioma y mejor control
-    -->
+    <!-- Title, description, canonical, hreflang, Open Graph y JSON-LD se definen en
+         App.vue / useSEO.ts y scripts/prerender.js los escribe en el HTML final -->
 
     <script type="text/javascript">
       (function (c, l, a, r, i, t, y) {
@@ -83,26 +92,5 @@
       Vite ya optimiza el bundle para carga rápida
     -->
     <script type="module" src="/src/main.js"></script>
-
-    <!-- Noscript fallback para usuarios sin JavaScript -->
-    <noscript>
-      <div
-        style="
-          text-align: center;
-          padding: 2rem;
-          font-family:
-            system-ui,
-            -apple-system,
-            sans-serif;
-        "
-      >
-        <h1>Darwin Gómez | Software Engineer</h1>
-        <p>Este sitio requiere JavaScript para funcionar correctamente.</p>
-        <p>Por favor, habilita JavaScript en tu navegador.</p>
-        <p>---</p>
-        <p>This site requires JavaScript to work properly.</p>
-        <p>Please enable JavaScript in your browser.</p>
-      </div>
-    </noscript>
   </body>
 </html>

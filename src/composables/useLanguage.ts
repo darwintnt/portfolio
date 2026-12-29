@@ -1,7 +1,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { Locale } from '../i18n';
-import { SUPPORTED_LOCALES, saveLocale } from '../i18n';
+import { SUPPORTED_LOCALES, localePath, saveLocale } from '../i18n';
 
 /**
  * Composable para manejar el idioma de la aplicación
@@ -43,18 +43,22 @@ export function useLanguage() {
     locale.value = newLocale;
     saveLocale(newLocale);
 
-    // Actualizar atributo lang del documento para SEO y accesibilidad
-    document.documentElement.lang = newLocale;
+    // Cada idioma tiene su propia URL; useSEO actualiza lang, título y canonical
+    const path = localePath(newLocale);
+    if (window.location.pathname !== path) {
+      window.history.pushState(null, '', path);
+    }
   };
 
   /**
-   * Alterna entre los idiomas disponibles
+   * Siguiente idioma disponible, y función para alternar a él
    */
-  const toggleLocale = (): void => {
+  const nextLocale = computed<Locale>(() => {
     const currentIndex = SUPPORTED_LOCALES.indexOf(currentLocale.value);
-    const nextIndex = (currentIndex + 1) % SUPPORTED_LOCALES.length;
-    changeLocale(SUPPORTED_LOCALES[nextIndex]);
-  };
+    return SUPPORTED_LOCALES[(currentIndex + 1) % SUPPORTED_LOCALES.length];
+  });
+
+  const toggleLocale = (): void => changeLocale(nextLocale.value);
 
   /**
    * Verifica si un idioma es el actual
@@ -69,6 +73,7 @@ export function useLanguage() {
     currentLocale,
     availableLocales,
     currentLanguage,
+    nextLocale,
 
     // Métodos
     changeLocale,

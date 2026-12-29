@@ -26,16 +26,9 @@ Antes de lanzar tu sitio, completa estas tareas:
 ```bash
 # Ubicación: /public/
 
-1. og-image.jpg (1200x630px)
-   - Para redes sociales (Facebook, LinkedIn, etc.)
-   - Incluye tu nombre y título profesional
-
-2. profile-picture.jpg (400x400px mínimo)
-   - Para Schema.org Person
-
-3. Favicons
-   - Genera en: https://realfavicongenerator.net/
-   - Coloca todos los archivos en /public/
+✅ og-image.png y og-image-en.png (1200x630px), para redes sociales
+✅ images/darwin-gomez.webp, para la sección Sobre Mí y Schema.org Person
+✅ Favicons
 ```
 
 #### B. Actualizar información personal
@@ -44,11 +37,8 @@ Edita el archivo: `src/composables/useSEO.ts`
 
 ```typescript
 // Líneas 18-22
-const SITE_URL = 'https://www.darwintnt.co'; // ✅ Verificar URL
-const SITE_NAME = 'Darwin Gómez | Software Engineer';
-const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`; // ⚠️ Crear imagen
-const TWITTER_HANDLE = '@darwintnt'; // ⚠️ Actualizar con tu handle real
-const FB_APP_ID = ''; // Opcional
+const SITE_URL = site.url; // Se define en src/config/site.json
+const SITE_NAME = 'Darwin Gómez';
 ```
 
 #### C. Optimizar imágenes existentes
@@ -143,6 +133,7 @@ public/
 
 scripts/
   generate-sitemap.js # Script para generar sitemap automáticamente
+  prerender.js        # ⭐ Genera el HTML de / y /en/ en el build
 
 docs/
   SEO.md             # 📚 Documentación completa
@@ -216,7 +207,6 @@ onMounted(() => {
     {
       title: 'Mi Página',
       description: 'Descripción de mi página',
-      keywords: 'vue, seo, portafolio',
       url: '/',
     },
     createPersonStructuredData(locale.value)

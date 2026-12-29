@@ -33,7 +33,7 @@
               class="p-3 rounded-full border border-border text-muted hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 transition-colors duration-300"
             >
               <svg
-                role="img"
+                aria-hidden="true"
                 viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg"
                 width="28"
@@ -54,7 +54,7 @@
               class="p-3 rounded-full border border-border text-muted hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 transition-colors duration-300"
             >
               <svg
-                role="img"
+                aria-hidden="true"
                 viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg"
                 width="28"

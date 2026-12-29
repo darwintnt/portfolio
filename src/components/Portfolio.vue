@@ -31,9 +31,11 @@
             <div
               class="relative aspect-[16/10] shrink-0 overflow-hidden md:aspect-auto md:w-2/5 lg:w-[42%]"
             >
-              <v-lazy-image
-                :src="project.image"
-                :alt="project.title"
+              <img
+                :src="cardImageUrl(project.image)"
+                :alt="t('portfolio.screenshotAlt', { name: project.title })"
+                loading="lazy"
+                decoding="async"
                 class="absolute inset-0 h-full w-full object-cover transition-transform duration-[250ms] group-hover:scale-105"
               />
             </div>
@@ -48,7 +50,7 @@
                 {{ project.title }}
               </h3>
               <p class="text-muted mb-6 text-sm leading-relaxed line-clamp-3">
-                {{ project.description }}
+                {{ projectDescription(project) }}
               </p>
               <div class="mb-6 flex flex-wrap gap-2">
                 <span
@@ -66,7 +68,7 @@
                   :href="project.github_link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="GitHub"
+                  :aria-label="`GitHub: ${project.title}`"
                   class="text-muted hover:text-accent focus-visible:text-accent transition-colors"
                 >
                   <svg
@@ -154,6 +156,7 @@
                   :href="project.github_link"
                   target="_blank"
                   rel="noopener noreferrer"
+                  :aria-label="`GitHub: ${project.title}`"
                   class="text-muted hover:text-accent transition-colors"
                 >
                   <svg
@@ -178,6 +181,7 @@
                   :href="project.link"
                   target="_blank"
                   rel="noopener noreferrer"
+                  :aria-label="project.title"
                   class="text-muted hover:text-accent transition-colors"
                 >
                   <svg
@@ -207,7 +211,7 @@
               {{ project.title }}
             </h4>
             <p class="text-muted text-base mb-6 leading-relaxed">
-              {{ project.description }}
+              {{ projectDescription(project) }}
             </p>
             <div class="flex flex-wrap gap-2">
               <span
@@ -229,10 +233,12 @@
 <script setup>
 import { useI18n } from 'vue-i18n';
 import portfolios from '@/assets/data/portfolio.json';
-import VLazyImage from 'v-lazy-image';
 import { chipColorClass } from '@/utils/chipColor';
+import { cardImageUrl } from '@/utils/imageUrl';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const projectDescription = (project) =>
+  locale.value === 'es' ? project.description_es : project.description;
 const featuredProjects = portfolios.filter((project) => project.principal);
 const otherProjects = portfolios.filter((project) => !project.principal);
 </script>

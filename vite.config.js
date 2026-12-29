@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import svgLoader from 'vite-svg-loader';
 import * as path from 'path';
+import { prerender } from './scripts/prerender.js';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -9,7 +10,7 @@ export default defineConfig({
     alias: [
       {
         find: '@',
-        replacement: path.resolve(__dirname, '/src'),
+        replacement: path.resolve(__dirname, 'src'),
       },
     ],
   },
@@ -30,6 +31,7 @@ export default defineConfig({
         ],
       },
     }),
+    prerender(),
   ],
 
   // Optimizaciones de build

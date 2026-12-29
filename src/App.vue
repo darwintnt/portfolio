@@ -13,8 +13,15 @@
 </template>
 
 <script lang="js">
-import { defineComponent, defineAsyncComponent, computed } from 'vue';
+import { defineComponent, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import Navigation from '@/components/Navigation.vue';
+import Hero from '@/components/Hero.vue';
+import About from '@/components/About.vue';
+import Technologies from '@/components/Technologies.vue';
+import Portfolio from '@/components/Portfolio.vue';
+import Contact from '@/components/Contact.vue';
+import Footer from '@/components/Footer.vue';
 import {
   useSEO,
   createWebSiteStructuredData,
@@ -25,32 +32,27 @@ import {
 export default defineComponent({
   name: 'App',
   components: {
-    Navigation: defineAsyncComponent(
-      () => import('@/components/Navigation.vue')
-    ),
-    Hero: defineAsyncComponent(() => import('@/components/Hero.vue')),
-    About: defineAsyncComponent(() => import('@/components/About.vue')),
-    Technologies: defineAsyncComponent(
-      () => import('@/components/Technologies.vue')
-    ),
-    Portfolio: defineAsyncComponent(() => import('@/components/Portfolio.vue')),
-    Contact: defineAsyncComponent(() => import('@/components/Contact.vue')),
-    Footer: defineAsyncComponent(() => import('@/components/Footer.vue')),
+    Navigation,
+    Hero,
+    About,
+    Technologies,
+    Portfolio,
+    Contact,
+    Footer,
   },
   setup() {
     const { locale } = useI18n();
 
     // Metadata SEO reactiva: se actualiza automáticamente al cambiar el idioma
     const seoMetadata = computed(() => ({
-      title: locale.value === 'es' ? 'Inicio' : 'Home',
+      title:
+        locale.value === 'es'
+          ? 'Darwin Gómez | Ingeniero de Software Full-Stack y Backend'
+          : 'Darwin Gómez | Full-Stack & Backend Software Engineer',
       description:
         locale.value === 'es'
-          ? 'Desarrollador FullStack especializado en Backend con más de 8 años de experiencia en el desarrollo de aplicaciones web escalables y de alto rendimiento.'
-          : 'FullStack Developer specialized in Backend with over 8 years of experience developing scalable and high-performance web applications.',
-      keywords:
-        locale.value === 'es'
-          ? 'Darwin Gómez, Software Engineer, Desarrollador Web, Backend Developer, Frontend Developer, Vue.js, Node.js, TypeScript, Colombia, Desarrollador FullStack'
-          : 'Darwin Gómez, Software Engineer, Web Developer, Backend Developer, Frontend Developer, Vue.js, Node.js, TypeScript, Colombia, FullStack Developer',
+          ? 'Ingeniero de Software Full-Stack en Bogotá, Colombia, especializado en backend. Más de 8 años creando aplicaciones web escalables. Conoce mi portafolio.'
+          : 'Full-Stack Software Engineer in Bogotá, Colombia, specialized in backend. 8+ years building scalable web applications. See my projects and get in touch.',
       type: 'website',
       url: '/',
     }));
@@ -65,8 +67,6 @@ export default defineComponent({
       ],
     }));
 
-    // useSEO llamado sincrónicamente en setup() para que los bots reciban
-    // los metadatos en la primera evaluación del componente
     useSEO(seoMetadata, structuredData);
 
     return {};
