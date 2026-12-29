@@ -1,5 +1,13 @@
 [
   {
+    "title": "Veeduría al Congreso",
+    "description": "Track the bills, votes, and attendance of Colombia's members of Congress, using official sources.",
+    "image": "/images/veeduria-congreso.png",
+    "link": "https://veeduria-congreso.santago.co",
+    "tools": ["Astro", "React", "Tailwind"],
+    "principal": true
+  },
+  {
     "title": "Santago SAS",
     "description": "Custom software development agency",
     "image": "https://res.cloudinary.com/danxyyswm/image/upload/v1790204067/Screenshot_2026-09-23_at_5.54.02_PM_pmctjp.png",
